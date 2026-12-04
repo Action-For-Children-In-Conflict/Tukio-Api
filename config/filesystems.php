@@ -38,6 +38,16 @@ return [
             'report' => false,
         ],
 
+        // Consent documents are never exposed through /storage. Downloads go
+        // through a signed API route that rechecks the Admin role.
+        'private' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private'),
+            'visibility' => 'private',
+            'throw' => true,
+            'report' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

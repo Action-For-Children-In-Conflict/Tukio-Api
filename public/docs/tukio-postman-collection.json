@@ -1,0 +1,1314 @@
+{
+    "info":  {
+                 "_postman_id":  "a983b6c2-4e89-4d2b-9c71-tukio-api-v1",
+                 "name":  "Tukio REST API (Laravel Herd)",
+                 "description":  "Complete Postman collection for Tukio REST API with pre-configured demo data, automatic Bearer token extraction, role testing, password recovery, the Laikipia locations registry, schools CRUD, girls (beneficiaries) CRUD, and Admin-driven champion assignment, and Admin-only consent form uploads and signed downloads, role-protected dashboard statistics, and PDF report exports.",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "http://tukio.test/api",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "token",
+                         "value":  "",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "appUrl",
+                         "value":  "http://tukio.test",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "reset_token",
+                         "value":  "",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "signedDownloadUrl",
+                         "value":  "",
+                         "type":  "string"
+                     }
+                 ],
+    "item":  [
+                 {
+                     "name":  "1. Authentication",
+                     "item":  [
+                                  {
+                                      "name":  "0. Initialize CSRF Cookie (Session Auth)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{appUrl}}/sanctum/csrf-cookie",
+                                                                  "host":  [
+                                                                               "{{appUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "sanctum",
+                                                                               "csrf-cookie"
+                                                                           ]
+                                                              },
+                                                      "description":  "Initializes Laravel Sanctum session cookies (laravel_session and XSRF-TOKEN). Postman Cookie Jar automatically captures and forwards these cookies on subsequent requests."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Register User (with Role)",
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "if (pm.response.code === 201) {",
+                                                                                    "    var json = pm.response.json();",
+                                                                                    "    if (json.token) {",
+                                                                                    "        pm.collectionVariables.set(\u0027token\u0027, json.token);",
+                                                                                    "        console.log(\u0027Saved token to collection variable: token\u0027);",
+                                                                                    "    }",
+                                                                                    "}"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   }
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"name\": \"Jane Champion\",\n  \"email\": \"jane.champion@example.com\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\",\n  \"role\": \"comunity-champion\"\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/auth/register",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "auth",
+                                                                               "register"
+                                                                           ]
+                                                              },
+                                                      "description":  "Registers a new user and auto-saves the issued Sanctum token to {{token}}."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Login (Admin Demo)",
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "if (pm.response.code === 200) {",
+                                                                                    "    var json = pm.response.json();",
+                                                                                    "    if (json.token) {",
+                                                                                    "        pm.collectionVariables.set(\u0027token\u0027, json.token);",
+                                                                                    "        console.log(\u0027Admin token saved to {{token}}\u0027);",
+                                                                                    "    }",
+                                                                                    "}"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   }
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"email\": \"admin@tukio.test\",\n  \"password\": \"password\",\n  \"device_name\": \"postman-client\"\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/auth/login",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "auth",
+                                                                               "login"
+                                                                           ]
+                                                              },
+                                                      "description":  "Authenticates with seeded Admin credentials and saves token."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Login (Super Admin Demo)",
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "if (pm.response.code === 200) {",
+                                                                                    "    var json = pm.response.json();",
+                                                                                    "    if (json.token) {",
+                                                                                    "        pm.collectionVariables.set(\u0027token\u0027, json.token);",
+                                                                                    "    }",
+                                                                                    "}"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   }
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"email\": \"superadmin@tukio.test\",\n  \"password\": \"password\"\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/auth/login",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "auth",
+                                                                               "login"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "User Profile (/api/auth/me)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/auth/me",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "auth",
+                                                                               "me"
+                                                                           ]
+                                                              },
+                                                      "description":  "Fetches profile of the authenticated user."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "User Profile Alias (/api/user)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/user",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "user"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "List All 8 Roles",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/auth/roles",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "auth",
+                                                                               "roles"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "List Champions (for assignment)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/auth/champions",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "auth",
+                                                                               "champions"
+                                                                           ]
+                                                              },
+                                                      "description":  "Lists users with role comunity-champion for champion-assignment dropdowns. Roles: Admin, superadmin, moderator. Returns { champions: [{ id, name, role }] } sorted by name."
+                                                  },
+                                      "response":  [
+
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Logout",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/auth/logout",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "auth",
+                                                                               "logout"
+                                                                           ]
+                                                              }
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "2. Password Reset",
+                     "item":  [
+                                  {
+                                      "name":  "Forgot Password Request",
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "if (pm.response.code === 200) {",
+                                                                                    "    var json = pm.response.json();",
+                                                                                    "    if (json.dev_token) {",
+                                                                                    "        pm.collectionVariables.set(\u0027reset_token\u0027, json.dev_token);",
+                                                                                    "        console.log(\u0027Dev reset token captured into {{reset_token}}\u0027);",
+                                                                                    "    }",
+                                                                                    "}"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   }
+                                                    }
+                                                ],
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"email\": \"user@tukio.test\"\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/auth/forgot-password",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "auth",
+                                                                               "forgot-password"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Reset Password",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"token\": \"{{reset_token}}\",\n  \"email\": \"user@tukio.test\",\n  \"password\": \"new-password123\",\n  \"password_confirmation\": \"new-password123\"\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/auth/reset-password",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "auth",
+                                                                               "reset-password"
+                                                                           ]
+                                                              }
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "3. Role-Protected Gates",
+                     "item":  [
+                                  {
+                                      "name":  "Admin Only Gate",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/roles/admin-only",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "roles",
+                                                                               "admin-only"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Moderator Only Gate",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/roles/moderator-only",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "roles",
+                                                                               "moderator-only"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Community Champion Gate",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/roles/community-champion-only",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "roles",
+                                                                               "community-champion-only"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "M\u0026E Officer Gate",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/roles/me-officer-only",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "roles",
+                                                                               "me-officer-only"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Sub-County DCS Gate",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/roles/subcountydcs-only",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "roles",
+                                                                               "subcountydcs-only"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "OMDC Gate",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/roles/omdc-only",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "roles",
+                                                                               "omdc-only"
+                                                                           ]
+                                                              }
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "4. Locations",
+                     "item":  [
+                                  {
+                                      "name":  "List Locations (filter by hierarchy)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/locations?county=Laikipia\u0026sub_county=Laikipia North\u0026per_page=25",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "locations"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "county",
+                                                                                    "value":  "Laikipia"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "sub_county",
+                                                                                    "value":  "Laikipia North"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "per_page",
+                                                                                    "value":  "25"
+                                                                                }
+                                                                            ]
+                                                              },
+                                                      "description":  "Paginated locations list. Combine county, sub_county, division, location, search and per_page (1-100) filters."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Location Filter Options (cascading)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/locations/options?county=Laikipia",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "locations",
+                                                                               "options"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "county",
+                                                                                    "value":  "Laikipia"
+                                                                                }
+                                                                            ]
+                                                              },
+                                                      "description":  "Distinct counties, sub-counties, divisions and locations for cascading dropdowns."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Show Location",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/locations/1",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "locations",
+                                                                               "1"
+                                                                           ]
+                                                              },
+                                                      "description":  "Fetch a single location by ID."
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "5. Schools",
+                     "item":  [
+                                  {
+                                      "name":  "List Schools",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/schools?county=Laikipia\u0026sub_county=Laikipia Central\u0026search=ngobit\u0026is_partner=1\u0026per_page=25",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "schools"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "county",
+                                                                                    "value":  "Laikipia"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "sub_county",
+                                                                                    "value":  "Laikipia Central"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "search",
+                                                                                    "value":  "ngobit"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "is_partner",
+                                                                                    "value":  "1"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "per_page",
+                                                                                    "value":  "25"
+                                                                                }
+                                                                            ]
+                                                              },
+                                                      "description":  "Paginated school list with county, sub_county, location_id, is_partner, search and per_page filters."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Show School",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/schools/34",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "schools",
+                                                                               "34"
+                                                                           ]
+                                                              },
+                                                      "description":  "Fetch a single school by ID."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Create School (Admin)",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"name\": \"IL POLEI\",\n  \"county\": \"Laikipia\",\n  \"sub_county\": \"Laikipia North\",\n  \"location_id\": 21,\n  \"is_partner\": true\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/schools",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "schools"
+                                                                           ]
+                                                              },
+                                                      "description":  "Create a school. Requires an Admin or superadmin Bearer token. Name is unique per county + sub-county, location_id must match the hierarchy, and is_partner flags schools Tukio visits."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update School (Admin)",
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"name\": \"NGOBIT PRIMARY SCHOOL\",\n  \"location_id\": 15,\n  \"is_partner\": true\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/schools/34",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "schools",
+                                                                               "34"
+                                                                           ]
+                                                              },
+                                                      "description":  "Partially update a school, including the is_partner flag. Requires an Admin or superadmin Bearer token."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Delete School (Admin)",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/schools/34",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "schools",
+                                                                               "34"
+                                                                           ]
+                                                              },
+                                                      "description":  "Delete a school. Requires an Admin or superadmin Bearer token."
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "6. Girls (Beneficiaries)",
+                     "item":  [
+                                  {
+                                      "name":  "List Girls",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/girls?search=amina\u0026per_page=25",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "girls"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "search",
+                                                                                    "value":  "amina"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "per_page",
+                                                                                    "value":  "25"
+                                                                                }
+                                                                            ]
+                                                              },
+                                                      "description":  "Paginated girls list. Roles: moderator, Admin, superadmin, comunity-champion (actively assigned girls only), omdc, subcountydcs. Filters: location_id, school_id, search, per_page."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Show Girl",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/girls/1",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "girls",
+                                                                               "1"
+                                                                           ]
+                                                              },
+                                                      "description":  "Fetch a single girl. Champions can only view girls actively assigned to them."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Create Girl",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"unique_code\": \"GRL-1001\",\n  \"first_name\": \"Amina\",\n  \"last_name\": \"Wanjiru\",\n  \"location_id\": 15,\n  \"school_id\": 34,\n  \"parent_name\": \"Mary Wanjiru\",\n  \"parent_phonenumber\": \"0712345678\"\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/girls",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "girls"
+                                                                           ]
+                                                              },
+                                                      "description":  "Create a girl (beneficiary). Roles: moderator, Admin, superadmin, comunity-champion. created_by is set from the authenticated user; champions are assigned to girls they create."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Assign Champion",
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"champion_id\": 5,\n  \"is_active\": true\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/girls/1/champion",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "girls",
+                                                                               "1",
+                                                                               "champion"
+                                                                           ]
+                                                              },
+                                                      "description":  "Assign or reassign a girl to a Community Champion. Roles: Admin, superadmin only. champion_id must belong to a user with role comunity-champion; use null to unassign. assigned_by/assigned_at are recorded automatically and the response includes the nested assigner object (id, name, role of the user who performed the assignment)."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update Girl",
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"parent_phonenumber\": \"0799999999\",\n  \"school_id\": 34\n}"
+                                                               },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/girls/1",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "girls",
+                                                                               "1"
+                                                                           ]
+                                                              },
+                                                      "description":  "Partially update a girl. Champions may only update girls actively assigned to them. Champion assignment cannot be changed here; use Assign Champion."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Delete Girl",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/girls/1",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "girls",
+                                                                               "1"
+                                                                           ]
+                                                              },
+                                                      "description":  "Delete a girl. Champions may only delete girls actively assigned to them; moderators/admins/superadmins can delete any."
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "7. Dashboard Statistics",
+                     "item":  [
+                                  {
+                                      "name":  "All Statistics",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/dashboard/statistics",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "dashboard",
+                                                                               "statistics"
+                                                                           ]
+                                                              },
+                                                      "description":  "Returns aggregate programme statistics: beneficiary counts and assignment status, champion workload, location/school distribution and consent coverage. Allowed roles: Admin, superadmin, m&e officer, omdc, subcountydcs."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Download Statistics PDF",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/dashboard/statistics/pdf?type=all",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "dashboard",
+                                                                               "statistics",
+                                                                               "pdf"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "type",
+                                                                                    "value":  "all"
+                                                                                }
+                                                                            ]
+                                                              },
+                                                      "description":  "Downloads a styled PDF attachment. type is optional: all, overview (default), beneficiaries, champions, or consent. The response binary starts with %PDF and the filename includes the selected report type."
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "8. Consent Forms",
+                     "item":  [
+                                  {
+                                      "name":  "List Consent Forms",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/consent-forms?girl_id=1&status=signed&per_page=25",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "consent-forms"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "girl_id",
+                                                                                    "value":  "1"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "status",
+                                                                                    "value":  "signed"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "per_page",
+                                                                                    "value":  "25"
+                                                                                }
+                                                                            ]
+                                                              },
+                                                      "description":  "Paginated consent form list, newest first. Roles: Admin, superadmin only. Filters: girl_id, status (signed/unsigned), search (original file name), per_page (1-100). Each item includes a 10-minute signed download_url and never exposes storage_path."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Show Consent Form",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/consent-forms/1",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "consent-forms",
+                                                                               "1"
+                                                                           ]
+                                                              },
+                                                      "description":  "Fetch one consent form with compact girl and uploader objects plus a fresh signed download_url."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Upload Consent Form",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                    "mode":  "formdata",
+                                                                    "formdata":  [
+                                                                                     {
+                                                                                         "key":  "girl_id",
+                                                                                         "value":  "1",
+                                                                                         "type":  "text"
+                                                                                     },
+                                                                                     {
+                                                                                         "key":  "status",
+                                                                                         "value":  "signed",
+                                                                                         "type":  "text"
+                                                                                     },
+                                                                                     {
+                                                                                         "key":  "file",
+                                                                                         "type":  "file",
+                                                                                         "src":  [],
+                                                                                         "description":  "PDF, DOC, DOCX, XLS or XLSX; maximum 10 MB."
+                                                                                     }
+                                                                                 ]
+                                                                },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/consent-forms",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "consent-forms"
+                                                                           ]
+                                                              },
+                                                      "description":  "Upload a document using multipart/form-data. uploaded_by and the private storage path are assigned server-side. Roles: Admin, superadmin only."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Update Consent Form",
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                    "mode":  "formdata",
+                                                                    "formdata":  [
+                                                                                     {
+                                                                                         "key":  "status",
+                                                                                         "value":  "signed",
+                                                                                         "type":  "text"
+                                                                                     },
+                                                                                     {
+                                                                                         "key":  "file",
+                                                                                         "type":  "file",
+                                                                                         "src":  [],
+                                                                                         "description":  "Optional replacement file. The previous private file is deleted."
+                                                                                     }
+                                                                                 ]
+                                                                },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/consent-forms/1",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "consent-forms",
+                                                                               "1"
+                                                                           ]
+                                                              },
+                                                      "description":  "Partially update girl_id and/or status, or replace the file. PUT and PATCH are both accepted. Replacing the file records the current Admin as uploader."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Delete Consent Form",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/consent-forms/1",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "consent-forms",
+                                                                               "1"
+                                                                           ]
+                                                              },
+                                                      "description":  "Delete the record and its private file. Deleting a girl's last consent form is allowed."
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Download Consent Form (Signed URL)",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Accept",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{signedDownloadUrl}}",
+                                                      "description":  "Copy data.download_url from any consent form response into the signedDownloadUrl variable, then send this request. The URL expires after 10 minutes; unsigned or expired URLs and non-Admin roles receive 403."
+                                                  }
+                                  }
+                              ]
+                 }
+             ]
+}

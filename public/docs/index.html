@@ -1,0 +1,3202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tukio API Documentation | Laravel 13 Sanctum & Vue 3</title>
+  <link rel="stylesheet" href="docs.css?v=2">
+  <link rel="icon" href="../favicon.ico">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="header">
+    <div class="header-left">
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">&#9776;</button>
+      <a href="#overview" class="logo-badge">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <span>Tukio REST API</span>
+      </a>
+      <span class="version-pill">v1.0 • Laravel 13</span>
+    </div>
+
+    <div class="header-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="apiSearch" placeholder="Filter endpoints, methods, or roles...">
+    </div>
+
+    <div class="header-right">
+      <span class="tag-badge tag-postman">Postman Ready</span>
+      <span class="tag-badge tag-vue">Vue 3 Ready</span>
+      <span class="tag-badge tag-sanctum">Session-Based Auth</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="nav-group">
+        <div class="nav-title">Getting Started</div>
+        <a href="#overview" class="nav-item active">Overview & Base URL</a>
+        <a href="#postman-guide" class="nav-item">Postman Collection</a>
+        <a href="#vue-guide" class="nav-item">Vue 3 Session Guide</a>
+        <a href="#roles-system" class="nav-item">Role Matrix (8 Roles)</a>
+        <a href="#demo-accounts" class="nav-item">Demo Test Accounts</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-title">Authentication</div>
+        <a href="#csrf-cookie" class="nav-item"><span class="method-tag get">GET</span> CSRF Cookie</a>
+        <a href="#register" class="nav-item"><span class="method-tag post">POST</span> Register</a>
+        <a href="#login" class="nav-item"><span class="method-tag post">POST</span> Login</a>
+        <a href="#me" class="nav-item"><span class="method-tag get">GET</span> Profile / Me</a>
+        <a href="#logout" class="nav-item"><span class="method-tag post">POST</span> Logout</a>
+        <a href="#roles-list" class="nav-item"><span class="method-tag get">GET</span> List Roles</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-title">Password Reset</div>
+        <a href="#forgot-password" class="nav-item"><span class="method-tag post">POST</span> Forgot Password</a>
+        <a href="#reset-password" class="nav-item"><span class="method-tag post">POST</span> Reset Password</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-title">Locations</div>
+        <a href="#locations-list" class="nav-item"><span class="method-tag get">GET</span> List Locations</a>
+        <a href="#locations-options" class="nav-item"><span class="method-tag get">GET</span> Filter Options</a>
+        <a href="#locations-show" class="nav-item"><span class="method-tag get">GET</span> Single Location</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-title">Schools</div>
+        <a href="#schools-list" class="nav-item"><span class="method-tag get">GET</span> List Schools</a>
+        <a href="#schools-show" class="nav-item"><span class="method-tag get">GET</span> Single School</a>
+        <a href="#schools-store" class="nav-item"><span class="method-tag post">POST</span> Create School</a>
+        <a href="#schools-update" class="nav-item"><span class="method-tag put">PUT</span> Update School</a>
+        <a href="#schools-destroy" class="nav-item"><span class="method-tag delete">DELETE</span> Delete School</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-title">Girls (Beneficiaries)</div>
+        <a href="#girls-list" class="nav-item"><span class="method-tag get">GET</span> List Girls</a>
+        <a href="#girls-show" class="nav-item"><span class="method-tag get">GET</span> Single Girl</a>
+        <a href="#girls-store" class="nav-item"><span class="method-tag post">POST</span> Create Girl</a>
+        <a href="#auth-champions" class="nav-item"><span class="method-tag get">GET</span> Champions List</a>
+      <a href="#girls-assign-champion" class="nav-item"><span class="method-tag patch">PATCH</span> Assign Champion</a>
+        <a href="#girls-update" class="nav-item"><span class="method-tag put">PUT</span> Update Girl</a>
+        <a href="#girls-destroy" class="nav-item"><span class="method-tag delete">DELETE</span> Delete Girl</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-title">Dashboard Statistics</div>
+        <a href="#dashboard-statistics-json" class="nav-item"><span class="method-tag get">GET</span> All Statistics</a>
+        <a href="#dashboard-statistics-pdf" class="nav-item"><span class="method-tag get">GET</span> Download PDF</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-title">Consent Forms</div>
+        <a href="#consent-forms-list" class="nav-item"><span class="method-tag get">GET</span> List Consent Forms</a>
+        <a href="#consent-forms-show" class="nav-item"><span class="method-tag get">GET</span> Single Consent Form</a>
+        <a href="#consent-forms-store" class="nav-item"><span class="method-tag post">POST</span> Upload Consent Form</a>
+        <a href="#consent-forms-update" class="nav-item"><span class="method-tag put">PUT</span> Update Consent Form</a>
+        <a href="#consent-forms-destroy" class="nav-item"><span class="method-tag delete">DELETE</span> Delete Consent Form</a>
+        <a href="#consent-forms-download" class="nav-item"><span class="method-tag get">GET</span> Signed Download</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-title">Role-Protected Gates</div>
+        <a href="#role-admin" class="nav-item"><span class="method-tag get">GET</span> Admin Only</a>
+        <a href="#role-moderator" class="nav-item"><span class="method-tag get">GET</span> Moderator Only</a>
+        <a href="#role-champion" class="nav-item"><span class="method-tag get">GET</span> Community Champion</a>
+        <a href="#role-me-officer" class="nav-item"><span class="method-tag get">GET</span> M&E Officer</a>
+        <a href="#role-subcountydcs" class="nav-item"><span class="method-tag get">GET</span> Sub-County DCS</a>
+        <a href="#role-omdc" class="nav-item"><span class="method-tag get">GET</span> OMDC Portal</a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main">
+
+      <!-- SECTION: Overview -->
+      <section class="doc-section" id="overview">
+        <h1 class="section-title">REST API Overview</h1>
+        <p class="section-desc">
+          This API is powered by <strong>Laravel 13</strong>, <strong>Laravel Herd</strong>, and <strong>Laravel Sanctum</strong> using <strong>Session-Based Authentication (Sanctum SPA)</strong>. It provides secure cookie-based session lifecycle, CSRF protection, 8 custom roles, password reset, and full Vue 3 and Postman support.
+        </p>
+
+        <div class="callout callout-info">
+          <div>
+            <strong>Base API URL (Laravel Herd):</strong> <code>http://tukio.test/api</code><br>
+            <strong>Authentication Model:</strong> Session Cookies (<code>laravel_session</code> &amp; <code>XSRF-TOKEN</code> via <code>withCredentials: true</code>).<br>
+            <em>Note: Personal Access Bearer tokens are also returned as a fallback for cURL/Postman.</em>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Postman Collection -->
+      <section class="doc-section" id="postman-guide">
+        <h2 class="section-title">Postman Collection & Quick Setup</h2>
+        <p class="section-desc">
+          Import the pre-built Postman collection to test all endpoints instantly with pre-filled demo data, role switches, and automated token handling.
+        </p>
+
+        <div class="callout callout-tip" style="align-items: center; justify-content: space-between; flex-wrap: wrap;">
+          <div>
+            <strong style="color: #fff; font-size: 1.05rem;">Tukio REST API Postman Collection (v2.1)</strong>
+            <p style="margin-top: 0.25rem; font-size: 0.875rem;">Includes CSRF Cookie, Login, Register, Profile, Password Reset, Locations, Schools CRUD, Girls (beneficiaries) CRUD, Admin champion assignment, Admin-only consent form uploads/downloads, role-protected dashboard statistics with PDF exports, and all 6 Role Gate tests with auto-saving token scripts.</p>
+          </div>
+          <div style="margin-top: 0.5rem;">
+            <a href="tukio-postman-collection.json" download class="btn-download-postman">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download Postman Collection
+            </a>
+          </div>
+        </div>
+
+        <div class="sub-heading" style="margin-top: 1.5rem;">Collection Variables Automatically Handled</div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th>Default Value</th>
+                <th>Behavior in Postman</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>{{appUrl}}</code></td>
+                <td><code>http://tukio.test</code></td>
+                <td>Root application domain for initializing CSRF cookies.</td>
+              </tr>
+              <tr>
+                <td><code>{{baseUrl}}</code></td>
+                <td><code>http://tukio.test/api</code></td>
+                <td>Points directly to your local Laravel Herd API domain.</td>
+              </tr>
+              <tr>
+                <td><code>{{token}}</code></td>
+                <td><em>(Auto-set)</em></td>
+                <td>Automatically updated after running <strong>Login</strong> or <strong>Register</strong> requests.</td>
+              </tr>
+              <tr>
+                <td><code>{{reset_token}}</code></td>
+                <td><em>(Auto-set)</em></td>
+                <td>Automatically captured from <code>dev_token</code> when running <strong>Forgot Password</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION: Vue 3 Integration Guide -->
+      <section class="doc-section" id="vue-guide">
+        <h2 class="section-title">Vue 3 Session Authentication Guide</h2>
+        <p class="section-desc">
+          In session-based authentication, cookies (<code>laravel_session</code> and <code>XSRF-TOKEN</code>) are automatically managed by the browser. You do <strong>not</strong> need to store tokens in <code>localStorage</code>, which keeps your application secure against XSS attacks.
+        </p>
+
+        <!-- Axios Config -->
+        <div class="code-panel">
+          <div class="code-header">
+            <span class="sub-heading" style="color: #42b883; margin: 0;">1. Axios Session Client (src/services/api.js)</span>
+            <button class="copy-btn" data-target="code-axios">Copy Code</button>
+          </div>
+          <pre id="code-axios"><code>import axios from 'axios';
+
+// 1. Create Axios client configured for Session Cookies
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://tukio.test/api',
+  headers: {
+    'Accept': 'application/json',
+    'Content-Type': 'application/json',
+  },
+  withCredentials: true, // REQUIRED: Sends laravel_session & XSRF-TOKEN cookies
+  withXSRFToken: true,   // Modern Axios: Automatically passes X-XSRF-TOKEN header
+});
+
+// 2. Initialize CSRF cookie before login/register
+export async function initializeCsrf() {
+  await axios.get('http://tukio.test/sanctum/csrf-cookie', {
+    withCredentials: true,
+  });
+}
+
+// 3. Handle 401 unauthenticated globally
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      // Session expired or unauthenticated
+      // window.location.href = '/login';
+    }
+    return Promise.reject(error);
+  }
+);
+
+export default api;</code></pre>
+        </div>
+
+        <!-- Pinia Auth Store -->
+        <div class="code-panel" style="margin-top: 1.5rem;">
+          <div class="code-header">
+            <span class="sub-heading" style="color: #42b883; margin: 0;">2. Pinia Session Auth Store (src/stores/auth.js)</span>
+            <button class="copy-btn" data-target="code-pinia">Copy Code</button>
+          </div>
+          <pre id="code-pinia"><code>import { defineStore } from 'pinia';
+import api, { initializeCsrf } from '../services/api';
+
+export const useAuthStore = defineStore('auth', {
+  state: () => ({
+    user: null,
+    isAuthenticated: false,
+    isLoading: false,
+  }),
+  getters: {
+    userRole: (state) => state.user?.role || null,
+    isAdmin: (state) => ['Admin', 'superadmin'].includes(state.user?.role),
+  },
+  actions: {
+    async login(email, password, remember = false) {
+      // Step 1: Initialize CSRF cookie
+      await initializeCsrf();
+
+      // Step 2: Establish session via Login
+      const response = await api.post('/auth/login', { email, password, remember });
+      this.user = response.data.user;
+      this.isAuthenticated = true;
+      return response.data;
+    },
+    async register(payload) {
+      // Step 1: Initialize CSRF cookie
+      await initializeCsrf();
+
+      // Step 2: Register user and start session
+      const response = await api.post('/auth/register', payload);
+      this.user = response.data.user;
+      this.isAuthenticated = true;
+      return response.data;
+    },
+    async fetchProfile() {
+      try {
+        this.isLoading = true;
+        const response = await api.get('/auth/me');
+        this.user = response.data.user;
+        this.isAuthenticated = true;
+        return this.user;
+      } catch (error) {
+        this.user = null;
+        this.isAuthenticated = false;
+        throw error;
+      } finally {
+        this.isLoading = false;
+      }
+    },
+    async logout() {
+      try {
+        await api.post('/auth/logout');
+      } finally {
+        this.user = null;
+        this.isAuthenticated = false;
+      }
+    },
+    hasRole(roles) {
+      if (!this.user?.role) return false;
+      const roleList = Array.isArray(roles) ? roles : [roles];
+      return roleList.includes(this.user.role);
+    }
+  },
+});</code></pre>
+        </div>
+      </section>
+
+      <!-- SECTION: Roles Matrix -->
+      <section class="doc-section" id="roles-system">
+        <h2 class="section-title">System Roles</h2>
+        <p class="section-desc">
+          The system supports 8 distinct roles. Roles are validated during registration, cast via PHP 8 Enum, and enforced via the <code>role:...</code> route middleware.
+        </p>
+
+        <div class="roles-grid">
+          <div class="role-card">
+            <span class="role-badge">superadmin</span>
+            <h3 class="role-title">Super Admin</h3>
+            <p class="role-desc">Full system authority, configuration management, and audit visibility across all modules.</p>
+          </div>
+
+          <div class="role-card">
+            <span class="role-badge">Admin</span>
+            <h3 class="role-title">Administrator</h3>
+            <p class="role-desc">General system administration, user management, and operational oversight.</p>
+          </div>
+
+          <div class="role-card">
+            <span class="role-badge">moderator</span>
+            <h3 class="role-title">Moderator</h3>
+            <p class="role-desc">Content review, community moderation, dispute resolution, and reports.</p>
+          </div>
+
+          <div class="role-card">
+            <span class="role-badge">user</span>
+            <h3 class="role-title">Standard User</h3>
+            <p class="role-desc">Default role for newly registered public users without administrative privileges.</p>
+          </div>
+
+          <div class="role-card">
+            <span class="role-badge">comunity-champion</span>
+            <h3 class="role-title">Community Champion</h3>
+            <p class="role-desc">Grassroots focal point, community engagement leader, and field event coordinator.</p>
+          </div>
+
+          <div class="role-card">
+            <span class="role-badge">m&e officer</span>
+            <h3 class="role-title">M&E Officer</h3>
+            <p class="role-desc">Monitoring and Evaluation specialist tracking project KPIs, data collection, and analytics.</p>
+          </div>
+
+          <div class="role-card">
+            <span class="role-badge">subcountydcs</span>
+            <h3 class="role-title">Sub-County DCS</h3>
+            <p class="role-desc">Sub-County Directorate of Children Services liaison officer for county activities.</p>
+          </div>
+
+          <div class="role-card">
+            <span class="role-badge">omdc</span>
+            <h3 class="role-title">OMDC</h3>
+            <p class="role-desc">Officer / representative for OMDC initiatives and program governance.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Demo Accounts -->
+      <section class="doc-section" id="demo-accounts">
+        <h2 class="section-title">Pre-Seeded Demo Accounts</h2>
+        <p class="section-desc">
+          All 8 accounts are seeded into the database for immediate testing. Password for all accounts is: <code>password</code>.
+        </p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Database Value</th>
+                <th>Email</th>
+                <th>Password</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Super Admin</strong></td>
+                <td><code>superadmin</code></td>
+                <td><code>superadmin@tukio.test</code></td>
+                <td><code>password</code></td>
+              </tr>
+              <tr>
+                <td><strong>Administrator</strong></td>
+                <td><code>Admin</code></td>
+                <td><code>admin@tukio.test</code></td>
+                <td><code>password</code></td>
+              </tr>
+              <tr>
+                <td><strong>Moderator</strong></td>
+                <td><code>moderator</code></td>
+                <td><code>moderator@tukio.test</code></td>
+                <td><code>password</code></td>
+              </tr>
+              <tr>
+                <td><strong>Standard User</strong></td>
+                <td><code>user</code></td>
+                <td><code>user@tukio.test</code></td>
+                <td><code>password</code></td>
+              </tr>
+              <tr>
+                <td><strong>Community Champion</strong></td>
+                <td><code>comunity-champion</code></td>
+                <td><code>champion@tukio.test</code></td>
+                <td><code>password</code></td>
+              </tr>
+              <tr>
+                <td><strong>M&E Officer</strong></td>
+                <td><code>m&e officer</code></td>
+                <td><code>meofficer@tukio.test</code></td>
+                <td><code>password</code></td>
+              </tr>
+              <tr>
+                <td><strong>Sub-County DCS</strong></td>
+                <td><code>subcountydcs</code></td>
+                <td><code>subcountydcs@tukio.test</code></td>
+                <td><code>password</code></td>
+              </tr>
+              <tr>
+                <td><strong>OMDC</strong></td>
+                <td><code>omdc</code></td>
+                <td><code>omdc@tukio.test</code></td>
+                <td><code>password</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ENDPOINT: Register -->
+      <section class="doc-section" id="register">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method post">POST</span>
+              <span class="endpoint-path">/api/auth/register</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge auth-public">Public</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Register a new user account. Role is optional (defaults to <code>user</code>). Returns the authenticated UserResource and Bearer API token.</p>
+
+            <div class="sub-heading">Request Body (JSON)</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="param-name">name</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>Full name (max 255 chars).</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">email</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>Valid unique email address.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">password</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>Minimum 8 characters.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">password_confirmation</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>Must match password field.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">role</td>
+                    <td class="param-type">string</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Any valid role: <code>Admin</code>, <code>moderator</code>, <code>superadmin</code>, <code>user</code>, <code>comunity-champion</code>, <code>m&e officer</code>, <code>subcountydcs</code>, <code>omdc</code>. Defaults to <code>user</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">device_name</td>
+                    <td class="param-type">string</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Token name identifier (e.g. <code>vue-spa</code>).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="vue">Vue Axios</button>
+                  <button class="tab-btn" data-tab="response">Response (201)</button>
+                </div>
+                <button class="copy-btn" data-target="code-reg-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-reg-postman"><code>// POST http://tukio.test/api/auth/register
+// Headers:
+//   Accept: application/json
+//   Content-Type: application/json
+
+// Demo Body (raw JSON):
+{
+  "name": "Jane Champion",
+  "email": "jane.champion@example.com",
+  "password": "password123",
+  "password_confirmation": "password123",
+  "role": "comunity-champion"
+}
+
+// Postman Tests Script (Auto-stores token):
+if (pm.response.code === 201) {
+    var json = pm.response.json();
+    pm.collectionVariables.set("token", json.token);
+    console.log("Token saved to {{token}}");
+}</code></pre>
+              <pre class="tab-content" data-tab="curl" id="code-reg-curl" style="display:none;"><code>curl -X POST http://tukio.test/api/auth/register \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Jane Champion",
+    "email": "jane.champion@example.com",
+    "password": "password123",
+    "password_confirmation": "password123",
+    "role": "comunity-champion"
+  }'</code></pre>
+              <pre class="tab-content" data-tab="vue" style="display:none;"><code>const response = await api.post('/auth/register', {
+  name: 'Jane Champion',
+  email: 'jane.champion@example.com',
+  password: 'password123',
+  password_confirmation: 'password123',
+  role: 'comunity-champion'
+});
+console.log(response.data.token, response.data.user);</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "message": "User registered successfully.",
+  "token": "1|sOM3RandomSanctumTok3nString...",
+  "token_type": "Bearer",
+  "user": {
+    "id": 1,
+    "name": "Jane Champion",
+    "email": "jane.champion@example.com",
+    "role": "comunity-champion",
+    "role_label": "Community Champion",
+    "email_verified_at": null,
+    "created_at": "2026-10-15T13:00:00.000000Z",
+    "updated_at": "2026-10-15T13:00:00.000000Z"
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENDPOINT: Login -->
+      <section class="doc-section" id="login">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method post">POST</span>
+              <span class="endpoint-path">/api/auth/login</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge auth-public">Public</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Authenticate with email and password to receive a Sanctum Personal Access Token.</p>
+
+            <div class="sub-heading">Request Body (JSON)</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="param-name">email</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>Registered user email.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">password</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>User password.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">device_name</td>
+                    <td class="param-type">string</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Client device name (defaults to <code>vue-client</code>).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="vue">Vue Axios</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                  <button class="tab-btn" data-tab="error">Error (422)</button>
+                </div>
+                <button class="copy-btn" data-target="code-login-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-login-postman"><code>// POST http://tukio.test/api/auth/login
+// Headers:
+//   Accept: application/json
+//   Content-Type: application/json
+
+// Demo Body (raw JSON - Admin account):
+{
+  "email": "admin@tukio.test",
+  "password": "password",
+  "device_name": "postman-client"
+}
+
+// Postman Tests Script (Auto-stores token):
+if (pm.response.code === 200) {
+    var json = pm.response.json();
+    pm.collectionVariables.set("token", json.token);
+    console.log("Token saved to {{token}}");
+}</code></pre>
+              <pre class="tab-content" data-tab="curl" id="code-login-curl" style="display:none;"><code>curl -X POST http://tukio.test/api/auth/login \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "admin@tukio.test",
+    "password": "password"
+  }'</code></pre>
+              <pre class="tab-content" data-tab="vue" style="display:none;"><code>const { data } = await api.post('/auth/login', {
+  email: 'admin@tukio.test',
+  password: 'password'
+});
+localStorage.setItem('auth_token', data.token);</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "message": "Login successful.",
+  "token": "2|Xb78s9d7f0s8df7s0df8s0...",
+  "token_type": "Bearer",
+  "user": {
+    "id": 2,
+    "name": "System Admin",
+    "email": "admin@tukio.test",
+    "role": "Admin",
+    "role_label": "Admin",
+    "email_verified_at": "2026-10-15T12:00:00.000000Z",
+    "created_at": "2026-10-15T12:00:00.000000Z",
+    "updated_at": "2026-10-15T12:00:00.000000Z"
+  }
+}</code></pre>
+              <pre class="tab-content" data-tab="error" style="display:none;"><code>{
+  "message": "These credentials do not match our records.",
+  "errors": {
+    "email": [
+      "These credentials do not match our records."
+    ]
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENDPOINT: Me / Profile -->
+      <section class="doc-section" id="me">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/auth/me</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Fetch the authenticated user's profile and active role. Also available at alias <code>GET /api/user</code>.</p>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                </div>
+                <button class="copy-btn" data-target="code-me-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-me-postman"><code>// GET http://tukio.test/api/auth/me  (or http://tukio.test/api/user)
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}
+
+// Postman Authorization tab:
+//   Type: Bearer Token
+//   Token: {{token}}</code></pre>
+              <pre class="tab-content" data-tab="curl" id="code-me-curl" style="display:none;"><code>curl -X GET http://tukio.test/api/auth/me \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "user": {
+    "id": 2,
+    "name": "System Admin",
+    "email": "admin@tukio.test",
+    "role": "Admin",
+    "role_label": "Admin",
+    "email_verified_at": "2026-10-15T12:00:00.000000Z",
+    "created_at": "2026-10-15T12:00:00.000000Z",
+    "updated_at": "2026-10-15T12:00:00.000000Z"
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENDPOINT: Logout -->
+      <section class="doc-section" id="logout">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method post">POST</span>
+              <span class="endpoint-path">/api/auth/logout</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Revoke the current Sanctum Bearer token for the authenticated user session.</p>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                </div>
+                <button class="copy-btn" data-target="code-logout-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-logout-postman"><code>// POST http://tukio.test/api/auth/logout
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}</code></pre>
+              <pre class="tab-content" data-tab="curl" id="code-logout-curl" style="display:none;"><code>curl -X POST http://tukio.test/api/auth/logout \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "message": "Successfully logged out."
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENDPOINT: List Roles -->
+      <section class="doc-section" id="roles-list">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/auth/roles</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge auth-public">Public</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Fetch the complete list of system roles with values and human-friendly display labels. Ideal for populating dropdowns in Vue.</p>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                </div>
+                <button class="copy-btn" data-target="code-roles-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-roles-postman"><code>// GET http://tukio.test/api/auth/roles
+// Headers:
+//   Accept: application/json</code></pre>
+              <pre class="tab-content" data-tab="curl" id="code-roles-curl" style="display:none;"><code>curl -X GET http://tukio.test/api/auth/roles \
+  -H "Accept: application/json"</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "roles": [
+    { "value": "Admin", "label": "Admin" },
+    { "value": "moderator", "label": "Moderator" },
+    { "value": "superadmin", "label": "Super Admin" },
+    { "value": "user", "label": "Standard User" },
+    { "value": "comunity-champion", "label": "Community Champion" },
+    { "value": "m&e officer", "label": "M&E Officer" },
+    { "value": "subcountydcs", "label": "Sub-County DCS" },
+    { "value": "omdc", "label": "OMDC" }
+  ]
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENDPOINT: Forgot Password -->
+      <section class="doc-section" id="forgot-password">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method post">POST</span>
+              <span class="endpoint-path">/api/auth/forgot-password</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge auth-public">Public</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Send a password reset link to the user's email address. In local/development environments, the response includes <code>dev_token</code> for instant testing without opening mail logs.</p>
+
+            <div class="sub-heading">Request Body (JSON)</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="param-name">email</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>Registered user email.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                </div>
+                <button class="copy-btn" data-target="code-forgot-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-forgot-postman"><code>// POST http://tukio.test/api/auth/forgot-password
+// Headers:
+//   Accept: application/json
+//   Content-Type: application/json
+
+// Demo Body (raw JSON):
+{
+  "email": "user@tukio.test"
+}
+
+// Postman Tests Script (Auto-saves dev_token to {{reset_token}}):
+if (pm.response.code === 200) {
+    var json = pm.response.json();
+    if (json.dev_token) {
+        pm.collectionVariables.set("reset_token", json.dev_token);
+        console.log("Captured dev reset token:", json.dev_token);
+    }
+}</code></pre>
+              <pre class="tab-content" data-tab="curl" id="code-forgot-curl" style="display:none;"><code>curl -X POST http://tukio.test/api/auth/forgot-password \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "user@tukio.test"
+  }'</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "message": "We have emailed your password reset link.",
+  "dev_token": "a8f7c9e03d4b1a2c5e6f7a8b9c0d1e2f3..."
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENDPOINT: Reset Password -->
+      <section class="doc-section" id="reset-password">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method post">POST</span>
+              <span class="endpoint-path">/api/auth/reset-password</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge auth-public">Public</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Reset the user's password using the token received via email (or <code>dev_token</code> in local development).</p>
+
+            <div class="sub-heading">Request Body (JSON)</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="param-name">token</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>Password reset token.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">email</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>Email of the user resetting password.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">password</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>New password (min 8 chars).</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">password_confirmation</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>Must match password.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                  <button class="tab-btn" data-tab="error">Error (422)</button>
+                </div>
+                <button class="copy-btn" data-target="code-reset-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-reset-postman"><code>// POST http://tukio.test/api/auth/reset-password
+// Headers:
+//   Accept: application/json
+//   Content-Type: application/json
+
+// Demo Body (raw JSON - uses captured {{reset_token}}):
+{
+  "token": "{{reset_token}}",
+  "email": "user@tukio.test",
+  "password": "brand-new-password",
+  "password_confirmation": "brand-new-password"
+}</code></pre>
+              <pre class="tab-content" data-tab="curl" id="code-reset-curl" style="display:none;"><code>curl -X POST http://tukio.test/api/auth/reset-password \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "token": "YOUR_RESET_TOKEN",
+    "email": "user@tukio.test",
+    "password": "brand-new-password",
+    "password_confirmation": "brand-new-password"
+  }'</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "message": "Your password has been reset."
+}</code></pre>
+              <pre class="tab-content" data-tab="error" style="display:none;"><code>{
+  "message": "This password reset token is invalid.",
+  "errors": {
+    "email": [
+      "This password reset token is invalid."
+    ]
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Role-Protected Endpoints -->
+      <section class="doc-section" id="role-admin">
+        <h2 class="section-title">Role-Protected Endpoints</h2>
+        <p class="section-desc">
+          Test and verify role enforcement with these dedicated routes. If an authenticated user lacks the required role, the API responds with <code>403 Forbidden</code> containing the required roles and their current role.
+        </p>
+
+        <!-- Admin -->
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/roles/admin-only</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">role:Admin,superadmin</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Accessible only to users with <code>Admin</code> or <code>superadmin</code> roles.</p>
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                  <button class="tab-btn" data-tab="forbidden">Forbidden (403)</button>
+                </div>
+                <button class="copy-btn" data-target="code-gate-admin">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-gate-admin"><code>// GET http://tukio.test/api/roles/admin-only
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "message": "Welcome to the Administrator portal.",
+  "user": {
+    "name": "System Admin",
+    "email": "admin@tukio.test",
+    "role": "Admin"
+  },
+  "authorized_roles": ["Admin", "superadmin"]
+}</code></pre>
+              <pre class="tab-content" data-tab="forbidden" style="display:none;"><code>{
+  "message": "Forbidden. You do not have permission to access this resource.",
+  "required_roles": ["Admin", "superadmin"],
+  "current_role": "user"
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Moderator -->
+        <div class="endpoint-card" id="role-moderator">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/roles/moderator-only</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">role:moderator,Admin,superadmin</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Accessible to users with <code>moderator</code>, <code>Admin</code>, or <code>superadmin</code> roles.</p>
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                </div>
+              </div>
+              <pre class="tab-content" data-tab="postman"><code>// GET http://tukio.test/api/roles/moderator-only
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Community Champion -->
+        <div class="endpoint-card" id="role-champion">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/roles/community-champion-only</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">role:comunity-champion,Admin,superadmin</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Accessible to <code>comunity-champion</code>, <code>Admin</code>, or <code>superadmin</code>.</p>
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                </div>
+              </div>
+              <pre class="tab-content" data-tab="postman"><code>// GET http://tukio.test/api/roles/community-champion-only
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- M&E Officer -->
+        <div class="endpoint-card" id="role-me-officer">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/roles/me-officer-only</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">role:m&e officer,Admin,superadmin</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Accessible to <code>m&e officer</code>, <code>Admin</code>, or <code>superadmin</code>.</p>
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                </div>
+              </div>
+              <pre class="tab-content" data-tab="postman"><code>// GET http://tukio.test/api/roles/me-officer-only
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-County DCS -->
+        <div class="endpoint-card" id="role-subcountydcs">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/roles/subcountydcs-only</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">role:subcountydcs,Admin,superadmin</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Accessible to <code>subcountydcs</code>, <code>Admin</code>, or <code>superadmin</code>.</p>
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                </div>
+              </div>
+              <pre class="tab-content" data-tab="postman"><code>// GET http://tukio.test/api/roles/subcountydcs-only
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- OMDC -->
+        <div class="endpoint-card" id="role-omdc">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/roles/omdc-only</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">role:omdc,Admin,superadmin</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Accessible to <code>omdc</code>, <code>Admin</code>, or <code>superadmin</code>.</p>
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                </div>
+              </div>
+              <pre class="tab-content" data-tab="postman"><code>// GET http://tukio.test/api/roles/omdc-only
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Locations -->
+      <section class="doc-section" id="locations-list">
+        <h2 class="section-title">Locations</h2>
+        <p class="section-desc">
+          The administrative hierarchy used across Tukio: <strong>county → sub-county → division → location → sub-locations</strong>. These endpoints are public and return the Laikipia County registry (55 location records) seeded by <code>LocationSeeder</code>.
+        </p>
+
+        <div class="callout callout-info">
+          <div>
+            <strong>Location record shape:</strong>
+            <code>id</code>, <code>county</code>, <code>sub_county</code>, <code>division</code>, <code>location</code>, <code>sub_locations</code> (array), and a convenience <code>label</code> (e.g. <code>Laikipia › Laikipia East › Central › Nanyuki</code>).
+          </div>
+        </div>
+
+        <div class="endpoint-card" style="margin-top: 1.5rem;">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/locations</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge auth-public">Public</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Paginated list of locations ordered by county, sub-county, division and location. All filters are case-insensitive and can be combined.</p>
+
+            <div class="sub-heading">Query Parameters</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Query Param</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="param-name">county</td>
+                    <td class="param-type">string</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Exact county name, e.g. <code>Laikipia</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">sub_county</td>
+                    <td class="param-type">string</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Exact sub-county name, e.g. <code>Laikipia North</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">division</td>
+                    <td class="param-type">string</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Exact division name, e.g. <code>Mukogodo</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">location</td>
+                    <td class="param-type">string</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Exact location name, e.g. <code>Ilpolei</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">search</td>
+                    <td class="param-type">string</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Free-text search across county, sub-county, division, location and sub-locations.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">per_page</td>
+                    <td class="param-type">integer</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Page size between 1 and 100. Defaults to <code>25</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="vue">Vue Axios</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                  <button class="tab-btn" data-tab="error">Error (422)</button>
+                </div>
+                <button class="copy-btn" data-target="code-locations-list-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-locations-list-postman"><code>// GET http://tukio.test/api/locations?county=Laikipia&sub_county=Laikipia%20North&per_page=25
+// Headers:
+//   Accept: application/json</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X GET "http://tukio.test/api/locations?county=Laikipia&sub_county=Laikipia%20North&per_page=25" \
+  -H "Accept: application/json"</code></pre>
+              <pre class="tab-content" data-tab="vue" style="display:none;"><code>const response = await api.get('/locations', {
+  params: {
+    county: 'Laikipia',
+    sub_county: 'Laikipia North',
+    per_page: 25,
+  },
+});
+
+console.log(response.data.data, response.data.meta.total);</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "data": [
+    {
+      "id": 18,
+      "county": "Laikipia",
+      "sub_county": "Laikipia North",
+      "division": "Mukogodo",
+      "location": "Ilpolei",
+      "sub_locations": ["Ilpolei"],
+      "label": "Laikipia › Laikipia North › Mukogodo › Ilpolei",
+      "created_at": "2026-11-17T10:53:20.000000Z",
+      "updated_at": "2026-11-17T10:53:20.000000Z"
+    }
+  ],
+  "links": {
+    "first": "http://tukio.test/api/locations?page=1",
+    "last": "http://tukio.test/api/locations?page=1",
+    "prev": null,
+    "next": null
+  },
+  "meta": {
+    "current_page": 1,
+    "from": 1,
+    "last_page": 1,
+    "path": "http://tukio.test/api/locations",
+    "per_page": 25,
+    "to": 9,
+    "total": 9
+  }
+}</code></pre>
+              <pre class="tab-content" data-tab="error" style="display:none;"><code>{
+  "message": "The per page field must not be greater than 100.",
+  "errors": {
+    "per_page": [
+      "The per page field must not be greater than 100."
+    ]
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="locations-options">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/locations/options</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge auth-public">Public</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Distinct values for building cascading dropdowns. Pass a parent filter to narrow the children, e.g. <code>?county=Laikipia</code> returns only that county's sub-counties and divisions.</p>
+
+            <div class="sub-heading">Query Parameters</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Query Param</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="param-name">county</td>
+                    <td class="param-type">string</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Narrows <code>sub_counties</code>, <code>divisions</code> and <code>locations</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">sub_county</td>
+                    <td class="param-type">string</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Narrows <code>divisions</code> and <code>locations</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">division</td>
+                    <td class="param-type">string</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Narrows <code>locations</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                </div>
+                <button class="copy-btn" data-target="code-locations-options-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-locations-options-postman"><code>// GET http://tukio.test/api/locations/options?county=Laikipia
+// Headers:
+//   Accept: application/json</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X GET "http://tukio.test/api/locations/options?county=Laikipia" \
+  -H "Accept: application/json"</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "data": {
+    "counties": ["Laikipia"],
+    "sub_counties": [
+      "Laikipia Central",
+      "Laikipia East",
+      "Laikipia North",
+      "Laikipia West",
+      "Nyahururu"
+    ],
+    "divisions": [
+      "Central",
+      "Daiga",
+      "Gituamba",
+      "Kirimon",
+      "Lamuria",
+      "Marmanet",
+      "Muhotetu",
+      "Mukogodo",
+      "Munyaka",
+      "Ngarua",
+      "Nyahururu",
+      "Ol-moran",
+      "Rumuruti",
+      "Sipili",
+      "Sweetwaters",
+      "Tigithi"
+    ],
+    "locations": [
+      "Bahati",
+      "Ethi",
+      "Gatero",
+      "Gituamba",
+      "Igwamiti",
+      "Ilmotiok",
+      "Ilngwesi",
+      "Ilpolei",
+      "Impala",
+      "Karaba",
+      "Kiambogo",
+      "Kimanjo",
+      "Kinamba",
+      "Kirima",
+      "Lamuria",
+      "Lonyiek",
+      "Lorieni",
+      "Mahianyu",
+      "Maina",
+      "Makurian",
+      "Marmanet",
+      "Marura",
+      "Mathingira",
+      "Matwiku",
+      "Melwa",
+      "Mithiga",
+      "Muhotetu",
+      "Mukogondo",
+      "Mumonyot",
+      "Muramati",
+      "Mutara",
+      "Muthengera",
+      "Mutitu",
+      "Mwituria",
+      "Nanyuki",
+      "Ndurumo",
+      "Ngobit",
+      "Nturukuma",
+      "Nyahururu",
+      "Nyambogishi",
+      "Ol-moran",
+      "Orbosoit",
+      "Rumuruti",
+      "Salama",
+      "Segera",
+      "Sieku",
+      "Sipili",
+      "Sirima",
+      "Siron",
+      "Sosian",
+      "Thome",
+      "Tigithi",
+      "Umande",
+      "Wangwachi",
+      "Wiyumiririe"
+    ]
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="locations-show">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/locations/{id}</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge auth-public">Public</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Fetch a single location by its ID. Returns <code>404 Not Found</code> when the location does not exist.</p>
+
+            <div class="sub-heading">Path Parameters</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Parameter</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="param-name">id</td>
+                    <td class="param-type">integer</td>
+                    <td class="required-badge">Required</td>
+                    <td>The location ID.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                  <button class="tab-btn" data-tab="not-found">Not Found (404)</button>
+                </div>
+                <button class="copy-btn" data-target="code-locations-show-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-locations-show-postman"><code>// GET http://tukio.test/api/locations/1
+// Headers:
+//   Accept: application/json</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X GET http://tukio.test/api/locations/1 \
+  -H "Accept: application/json"</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "data": {
+    "id": 1,
+    "county": "Laikipia",
+    "sub_county": "Laikipia East",
+    "division": "Central",
+    "location": "Nanyuki",
+    "sub_locations": ["Majengo", "Thingithu"],
+    "label": "Laikipia › Laikipia East › Central › Nanyuki",
+    "created_at": "2026-11-17T10:53:20.000000Z",
+    "updated_at": "2026-11-17T10:53:20.000000Z"
+  }
+}</code></pre>
+              <pre class="tab-content" data-tab="not-found" style="display:none;"><code>{
+  "message": "No query results for model [App\\Models\\Location] 999."
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Schools -->
+      <section class="doc-section" id="schools-list">
+        <h2 class="section-title">Schools</h2>
+        <p class="section-desc">
+          Laikipia County primary schools seeded by <code>SchoolSeeder</code>. Every school stores its <strong>county</strong> and <strong>sub-county</strong>, plus a nullable <code>location_id</code> that is auto-linked during seeding when the school name matches a seeded location or sub-location; schools without a name match are assigned a random location within the same sub-county (existing links are preserved on reseed). The <code>is_partner</code> boolean flags the partner schools Tukio visits.
+        </p>
+
+        <div class="callout callout-info">
+          <div>
+            <strong>Relationships:</strong> <code>schools.location_id → locations.id</code>.
+            Reads are public; creating, updating and deleting require a Sanctum token for an <code>Admin</code> or <code>superadmin</code> account.<br>
+            <strong>Partner schools:</strong> filter with <code>GET /api/schools?is_partner=1</code>, and set the flag with the create or update endpoints.
+          </div>
+        </div>
+
+        <div class="endpoint-card" style="margin-top: 1.5rem;">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/schools</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge auth-public">Public</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Paginated school list ordered by county, sub-county and name. Every record includes its linked <code>location</code> object when available.</p>
+
+            <div class="sub-heading">Query Parameters</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Query Param</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="param-name">county</td>
+                    <td class="param-type">string</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Exact county name (case-insensitive), e.g. <code>Laikipia</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">sub_county</td>
+                    <td class="param-type">string</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Exact sub-county name, e.g. <code>Laikipia North</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">location_id</td>
+                    <td class="param-type">integer</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Only schools linked to this location ID.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">is_partner</td>
+                    <td class="param-type">boolean</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Pass <code>1</code> / <code>true</code> for partner schools visited by Tukio, or <code>0</code> / <code>false</code> for the rest.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">search</td>
+                    <td class="param-type">string</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Partial, case-insensitive match on the school name.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">per_page</td>
+                    <td class="param-type">integer</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Page size between 1 and 100. Defaults to <code>25</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="vue">Vue Axios</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                </div>
+                <button class="copy-btn" data-target="code-schools-list-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-schools-list-postman"><code>// GET http://tukio.test/api/schools?county=Laikipia&sub_county=Laikipia%20Central&search=ngobit&is_partner=1
+// Headers:
+//   Accept: application/json</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X GET "http://tukio.test/api/schools?county=Laikipia&sub_county=Laikipia%20Central&search=ngobit&is_partner=1" \
+  -H "Accept: application/json"</code></pre>
+              <pre class="tab-content" data-tab="vue" style="display:none;"><code>const response = await api.get('/schools', {
+  params: {
+    county: 'Laikipia',
+    sub_county: 'Laikipia Central',
+    search: 'ngobit',
+    is_partner: 1,
+    per_page: 25,
+  },
+});
+
+console.log(response.data.data, response.data.meta.total);</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "data": [
+    {
+      "id": 34,
+      "name": "NGOBIT",
+      "county": "Laikipia",
+      "sub_county": "Laikipia Central",
+      "location_id": 15,
+      "is_partner": false,
+      "location": {
+        "id": 15,
+        "county": "Laikipia",
+        "sub_county": "Laikipia Central",
+        "division": "Munyaka",
+        "location": "Ngobit",
+        "sub_locations": ["Kariguini", "Ruai"],
+        "label": "Laikipia › Laikipia Central › Munyaka › Ngobit",
+        "created_at": "2026-11-17T10:53:20.000000Z",
+        "updated_at": "2026-11-17T10:53:20.000000Z"
+      },
+      "created_at": "2026-11-17T12:58:00.000000Z",
+      "updated_at": "2026-11-17T12:58:00.000000Z"
+    }
+  ],
+  "links": {
+    "first": "http://tukio.test/api/schools?page=1",
+    "last": "http://tukio.test/api/schools?page=1",
+    "prev": null,
+    "next": null
+  },
+  "meta": {
+    "current_page": 1,
+    "from": 1,
+    "last_page": 1,
+    "path": "http://tukio.test/api/schools",
+    "per_page": 25,
+    "to": 2,
+    "total": 2
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="schools-show">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/schools/{id}</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge auth-public">Public</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Fetch a single school by ID, including its linked location when one is assigned. Returns <code>404 Not Found</code> for unknown IDs.</p>
+
+            <div class="sub-heading">Path Parameters</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Parameter</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="param-name">id</td>
+                    <td class="param-type">integer</td>
+                    <td class="required-badge">Required</td>
+                    <td>The school ID.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                </div>
+                <button class="copy-btn" data-target="code-schools-show-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-schools-show-postman"><code>// GET http://tukio.test/api/schools/34
+// Headers:
+//   Accept: application/json</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X GET http://tukio.test/api/schools/34 \
+  -H "Accept: application/json"</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "data": {
+    "id": 34,
+    "name": "NGOBIT",
+    "county": "Laikipia",
+    "sub_county": "Laikipia Central",
+    "location_id": 15,
+    "is_partner": false,
+    "location": {
+      "id": 15,
+      "county": "Laikipia",
+      "sub_county": "Laikipia Central",
+      "division": "Munyaka",
+      "location": "Ngobit",
+      "sub_locations": ["Kariguini", "Ruai"],
+      "label": "Laikipia › Laikipia Central › Munyaka › Ngobit",
+      "created_at": "2026-11-17T10:53:20.000000Z",
+      "updated_at": "2026-11-17T10:53:20.000000Z"
+    },
+    "created_at": "2026-11-17T12:58:00.000000Z",
+    "updated_at": "2026-11-17T12:58:00.000000Z"
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="schools-store">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method post">POST</span>
+              <span class="endpoint-path">/api/schools</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum · role:Admin,superadmin</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Create a school. The name must be unique within its county and sub-county. When <code>location_id</code> is provided it must belong to the same county and sub-county.</p>
+
+            <div class="sub-heading">Request Body (JSON)</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="param-name">name</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>School name (max 255 chars), unique per county + sub-county.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">county</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>County name (max 100 chars), e.g. <code>Laikipia</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">sub_county</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>Sub-county name (max 100 chars), e.g. <code>Laikipia North</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">location_id</td>
+                    <td class="param-type">integer</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Existing location ID that must match the given county and sub-county.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">is_partner</td>
+                    <td class="param-type">boolean</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Flag the school as a partner school Tukio visits. Defaults to <code>false</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="vue">Vue Axios</button>
+                  <button class="tab-btn" data-tab="response">Response (201)</button>
+                  <button class="tab-btn" data-tab="error">Error (422)</button>
+                </div>
+                <button class="copy-btn" data-target="code-schools-store-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-schools-store-postman"><code>// POST http://tukio.test/api/schools
+// Headers:
+//   Accept: application/json
+//   Content-Type: application/json
+//   Authorization: Bearer {{token}}
+
+// Demo Body (raw JSON):
+{
+  "name": "IL POLEI",
+  "county": "Laikipia",
+  "sub_county": "Laikipia North",
+  "location_id": 21,
+  "is_partner": true
+}</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X POST http://tukio.test/api/schools \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+  -d '{
+    "name": "IL POLEI",
+    "county": "Laikipia",
+    "sub_county": "Laikipia North",
+    "location_id": 21
+  }'</code></pre>
+              <pre class="tab-content" data-tab="vue" style="display:none;"><code>const response = await api.post('/schools', {
+  name: 'IL POLEI',
+  county: 'Laikipia',
+  sub_county: 'Laikipia North',
+  location_id: 21,
+});
+
+console.log(response.data.data.id);</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "message": "School created successfully.",
+  "data": {
+    "id": 292,
+    "name": "IL POLEI",
+    "county": "Laikipia",
+    "sub_county": "Laikipia North",
+    "location_id": 21,
+    "is_partner": true,
+    "location": {
+      "id": 21,
+      "county": "Laikipia",
+      "sub_county": "Laikipia North",
+      "division": "Mukogodo",
+      "location": "Ilpolei",
+      "sub_locations": ["Ilpolei"],
+      "label": "Laikipia › Laikipia North › Mukogodo › Ilpolei",
+      "created_at": "2026-11-17T10:53:20.000000Z",
+      "updated_at": "2026-11-17T10:53:20.000000Z"
+    },
+    "created_at": "2026-11-17T13:05:00.000000Z",
+    "updated_at": "2026-11-17T13:05:00.000000Z"
+  }
+}</code></pre>
+              <pre class="tab-content" data-tab="error" style="display:none;"><code>{
+  "message": "The selected location id does not belong to the given county and sub-county. (and 1 more error)",
+  "errors": {
+    "location_id": [
+      "The selected location id does not belong to the given county and sub-county."
+    ]
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="schools-update">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method put">PUT</span>
+              <span class="endpoint-path">/api/schools/{id}</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum · role:Admin,superadmin</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Update a school. <code>PUT</code> and <code>PATCH</code> are both accepted and every field is optional; omitted fields keep their current value.</p>
+
+            <div class="sub-heading">Request Body (JSON)</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="param-name">name</td>
+                    <td class="param-type">string</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>New school name, unique within the effective county + sub-county.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">county</td>
+                    <td class="param-type">string</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>New county name.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">sub_county</td>
+                    <td class="param-type">string</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>New sub-county name.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">location_id</td>
+                    <td class="param-type">integer</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Location ID (or <code>null</code> to unlink). Must match the effective county and sub-county.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">is_partner</td>
+                    <td class="param-type">boolean</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Set or clear the partner-school flag.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                  <button class="tab-btn" data-tab="error">Error (422)</button>
+                </div>
+                <button class="copy-btn" data-target="code-schools-update-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-schools-update-postman"><code>// PATCH http://tukio.test/api/schools/34
+// Headers:
+//   Accept: application/json
+//   Content-Type: application/json
+//   Authorization: Bearer {{token}}
+
+// Demo Body (raw JSON):
+{
+  "name": "NGOBIT PRIMARY SCHOOL",
+  "location_id": 15,
+  "is_partner": true
+}</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X PATCH http://tukio.test/api/schools/34 \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+  -d '{
+    "name": "NGOBIT PRIMARY SCHOOL",
+    "location_id": 15
+  }'</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "message": "School updated successfully.",
+  "data": {
+    "id": 34,
+    "name": "NGOBIT PRIMARY SCHOOL",
+    "county": "Laikipia",
+    "sub_county": "Laikipia Central",
+    "location_id": 15,
+    "is_partner": true,
+    "location": {
+      "id": 15,
+      "county": "Laikipia",
+      "sub_county": "Laikipia Central",
+      "division": "Munyaka",
+      "location": "Ngobit",
+      "sub_locations": ["Kariguini", "Ruai"],
+      "label": "Laikipia › Laikipia Central › Munyaka › Ngobit",
+      "created_at": "2026-11-17T10:53:20.000000Z",
+      "updated_at": "2026-11-17T10:53:20.000000Z"
+    },
+    "created_at": "2026-11-17T12:58:00.000000Z",
+    "updated_at": "2026-11-17T13:10:00.000000Z"
+  }
+}</code></pre>
+              <pre class="tab-content" data-tab="error" style="display:none;"><code>{
+  "message": "The selected location id does not belong to the given county and sub-county.",
+  "errors": {
+    "location_id": [
+      "The selected location id does not belong to the given county and sub-county."
+    ]
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="schools-destroy">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method delete">DELETE</span>
+              <span class="endpoint-path">/api/schools/{id}</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum · role:Admin,superadmin</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Delete a school. Returns <code>404 Not Found</code> when the ID does not exist.</p>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                  <button class="tab-btn" data-tab="forbidden">Forbidden (403)</button>
+                </div>
+                <button class="copy-btn" data-target="code-schools-destroy-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-schools-destroy-postman"><code>// DELETE http://tukio.test/api/schools/34
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X DELETE http://tukio.test/api/schools/34 \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "message": "School deleted successfully."
+}</code></pre>
+              <pre class="tab-content" data-tab="forbidden" style="display:none;"><code>{
+  "message": "Forbidden. You do not have permission to access this resource.",
+  "required_roles": ["Admin", "superadmin"],
+  "current_role": "user"
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Girls (Beneficiaries) -->
+      <section class="doc-section" id="girls-list">
+        <h2 class="section-title">Girls (Beneficiaries)</h2>
+        <p class="section-desc">
+          Beneficiary records for girls, seeded by <code>GirlSeeder</code> as 100 Admin-created demo records and distributed among 20 champions by <code>ChampionAssignmentSeeder</code>. Each record stores a <code>unique_code</code>, names, optional <code>location_id</code> and <code>school_id</code>, parent contact details, <code>created_by</code> (who added it), and the champion assignment fields <code>champion_id</code>, <code>is_active</code>, <code>assigned_by</code> and <code>assigned_at</code>. A champion may be assigned many girls; each girl belongs to at most one champion.
+        </p>
+
+        <div class="callout callout-info">
+          <div>
+            <strong>Access:</strong> all endpoints require <code>auth:sanctum</code> and are not public.
+            <ul style="margin-top: 0.5rem; padding-left: 1.2rem;">
+              <li><strong>View (index/show):</strong> <code>Moderator</code>, <code>Admin</code>, <code>superadmin</code>, <code>omdc</code>, <code>subcountydcs</code> (all records), and <code>comunity-champion</code> (actively assigned girls only).</li>
+              <li><strong>Manage (create/update/delete):</strong> <code>Moderator</code>, <code>Admin</code>, <code>superadmin</code> (all records), and <code>comunity-champion</code> (actively assigned girls only).</li>
+              <li><strong>Assign champion:</strong> <code>Admin</code> and <code>superadmin</code> only, via <code>PATCH /api/girls/{id}/champion</code>.</li>
+            </ul>
+            A community champion cannot view or modify girls that are not actively assigned to them. <code>created_by</code> remains an audit field and no longer controls champion access. Other roles receive <code>403 Forbidden</code>.<br><br>
+            Every girl response includes the nested <code>assigner</code> object (the user recorded in <code>assigned_by</code> — the Admin/superadmin who performed the champion assignment, or the champion who created her).
+          </div>
+        </div>
+
+        <div class="endpoint-card" style="margin-top: 1.5rem;">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/girls</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum · roles: moderator, Admin, superadmin, comunity-champion, omdc, subcountydcs</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Paginated list of girls visible to the user (champions see only actively assigned girls). Includes nested <code>location</code>, <code>school</code>, <code>creator</code>, <code>champion</code>, and <code>assigner</code> (the user who performed the champion assignment).</p>
+
+            <div class="sub-heading">Query Parameters</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Query Param</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="param-name">location_id</td>
+                    <td class="param-type">integer</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Filter by location ID.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">school_id</td>
+                    <td class="param-type">integer</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Filter by school ID.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">search</td>
+                    <td class="param-type">string</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Partial, case-insensitive match on <code>unique_code</code>, <code>first_name</code>, or <code>last_name</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">per_page</td>
+                    <td class="param-type">integer</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Page size between 1 and 100. Defaults to <code>25</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="vue">Vue Axios</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                </div>
+                <button class="copy-btn" data-target="code-girls-list-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-girls-list-postman"><code>// GET http://tukio.test/api/girls?search=amina&per_page=25
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X GET "http://tukio.test/api/girls?search=amina&per_page=25" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"</code></pre>
+              <pre class="tab-content" data-tab="vue" style="display:none;"><code>const response = await api.get('/girls', {
+  params: { search: 'amina', per_page: 25 },
+});
+
+console.log(response.data.data, response.data.meta.total);</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "data": [
+    {
+      "id": 1,
+      "unique_code": "GRL-1001",
+      "first_name": "Amina",
+      "last_name": "Wanjiru",
+      "location_id": 15,
+      "school_id": 34,
+      "parent_name": "Mary Wanjiru",
+      "parent_phonenumber": "0712345678",
+      "created_by": 5,
+      "champion_id": 5,
+      "is_active": true,
+      "assigned_by": 2,
+      "assigned_at": "2026-11-19T16:00:00.000000Z",
+      "location": { "id": 15, "county": "Laikipia", "sub_county": "Laikipia Central", "division": "Munyaka", "location": "Ngobit", "sub_locations": ["Kariguini", "Ruai"], "label": "Laikipia › Laikipia Central › Munyaka › Ngobit" },
+      "school": { "id": 34, "name": "NGOBIT", "county": "Laikipia", "sub_county": "Laikipia Central", "location_id": 15, "is_partner": false, "location": null },
+      "creator": { "id": 5, "name": "Community Champion", "role": "comunity-champion" },
+      "champion": { "id": 5, "name": "Community Champion", "role": "comunity-champion" },
+      "assigner": { "id": 2, "name": "System Admin", "role": "Admin" },
+      "created_at": "2026-11-19T14:10:00.000000Z",
+      "updated_at": "2026-11-19T14:10:00.000000Z"
+    }
+  ],
+  "links": { "first": "...", "last": "...", "prev": null, "next": null },
+  "meta": { "current_page": 1, "per_page": 25, "total": 1, "last_page": 1 }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="girls-show">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/girls/{id}</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum · roles: moderator, Admin, superadmin, comunity-champion, omdc, subcountydcs</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Fetch a single girl. Community champions can only view girls actively assigned to them; others listed can view any girl. Returns <code>404</code> if unknown (for an authorized viewer). The response includes nested <code>location</code>, <code>school</code>, <code>creator</code>, <code>champion</code>, and <code>assigner</code>.</p>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                </div>
+                <button class="copy-btn" data-target="code-girls-show-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-girls-show-postman"><code>// GET http://tukio.test/api/girls/1
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X GET http://tukio.test/api/girls/1 \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "data": {
+    "id": 1,
+    "unique_code": "GRL-1001",
+    "first_name": "Amina",
+    "last_name": "Wanjiru",
+    "location_id": 15,
+    "school_id": 34,
+    "parent_name": "Mary Wanjiru",
+    "parent_phonenumber": "0712345678",
+    "created_by": 5,
+    "champion_id": 5,
+    "is_active": true,
+    "assigned_by": 2,
+    "assigned_at": "2026-11-19T16:00:00.000000Z",
+    "location": { "id": 15, "county": "Laikipia", "sub_county": "Laikipia Central", "division": "Munyaka", "location": "Ngobit", "sub_locations": ["Kariguini", "Ruai"], "label": "Laikipia › Laikipia Central › Munyaka › Ngobit" },
+    "school": { "id": 34, "name": "NGOBIT", "county": "Laikipia", "sub_county": "Laikipia Central", "location_id": 15, "is_partner": false, "location": null },
+    "creator": { "id": 5, "name": "Community Champion", "role": "comunity-champion" },
+    "champion": { "id": 5, "name": "Community Champion", "role": "comunity-champion" },
+    "assigner": { "id": 2, "name": "System Admin", "role": "Admin" },
+    "created_at": "2026-11-19T14:10:00.000000Z",
+    "updated_at": "2026-11-19T14:10:00.000000Z"
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="girls-store">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method post">POST</span>
+              <span class="endpoint-path">/api/girls</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum · roles: moderator, Admin, superadmin, comunity-champion</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Create a girl (beneficiary). <code>created_by</code> is set automatically to the authenticated user. A community champion is also assigned to girls they create. OMDC and Sub-county DCS cannot create.</p>
+
+            <div class="sub-heading">Request Body (JSON)</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="param-name">unique_code</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>Unique identifier for the girl (max 100 chars).</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">first_name</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>First name (max 255 chars).</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">last_name</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>Last name (max 255 chars).</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">location_id</td>
+                    <td class="param-type">integer</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Existing location ID, or <code>null</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">school_id</td>
+                    <td class="param-type">integer</td>
+                    <td class="optional-badge">Optional</td>
+                    <td>Existing school ID, or <code>null</code>.</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">parent_name</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>Parent/guardian name (max 255 chars).</td>
+                  </tr>
+                  <tr>
+                    <td class="param-name">parent_phonenumber</td>
+                    <td class="param-type">string</td>
+                    <td class="required-badge">Required</td>
+                    <td>Parent/guardian phone number (max 50 chars).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="vue">Vue Axios</button>
+                  <button class="tab-btn" data-tab="response">Response (201)</button>
+                  <button class="tab-btn" data-tab="error">Error (422)</button>
+                </div>
+                <button class="copy-btn" data-target="code-girls-store-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-girls-store-postman"><code>// POST http://tukio.test/api/girls
+// Headers:
+//   Accept: application/json
+//   Content-Type: application/json
+//   Authorization: Bearer {{token}}
+//
+// Demo Body (raw JSON):
+{
+  "unique_code": "GRL-1001",
+  "first_name": "Amina",
+  "last_name": "Wanjiru",
+  "location_id": 15,
+  "school_id": 34,
+  "parent_name": "Mary Wanjiru",
+  "parent_phonenumber": "0712345678"
+}</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X POST http://tukio.test/api/girls \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+  -d '{
+    "unique_code": "GRL-1001",
+    "first_name": "Amina",
+    "last_name": "Wanjiru",
+    "location_id": 15,
+    "school_id": 34,
+    "parent_name": "Mary Wanjiru",
+    "parent_phonenumber": "0712345678"
+  }'</code></pre>
+              <pre class="tab-content" data-tab="vue" style="display:none;"><code>const response = await api.post('/girls', {
+  unique_code: 'GRL-1001',
+  first_name: 'Amina',
+  last_name: 'Wanjiru',
+  location_id: 15,
+  school_id: 34,
+  parent_name: 'Mary Wanjiru',
+  parent_phonenumber: '0712345678',
+});</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "message": "Girl created successfully.",
+  "data": {
+    "id": 1,
+    "unique_code": "GRL-1001",
+    "first_name": "Amina",
+    "last_name": "Wanjiru",
+    "location_id": 15,
+    "school_id": 34,
+    "parent_name": "Mary Wanjiru",
+    "parent_phonenumber": "0712345678",
+    "created_by": 5,
+    "champion_id": 5,
+    "is_active": true,
+    "assigned_by": 5,
+    "assigned_at": "2026-11-19T14:10:00.000000Z",
+    "location": { "id": 15, "label": "Laikipia › Laikipia Central › Munyaka › Ngobit" },
+    "school": { "id": 34, "name": "NGOBIT" },
+    "creator": { "id": 5, "name": "Community Champion", "role": "comunity-champion" },
+    "champion": { "id": 5, "name": "Community Champion", "role": "comunity-champion" },
+    "assigner": { "id": 2, "name": "System Admin", "role": "Admin" },
+    "created_at": "2026-11-19T14:10:00.000000Z",
+    "updated_at": "2026-11-19T14:10:00.000000Z"
+  }
+}</code></pre>
+              <pre class="tab-content" data-tab="error" style="display:none;"><code>{
+  "message": "The unique code has already been taken. (and 1 more error)",
+  "errors": {
+    "unique_code": ["The unique code has already been taken."]
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="auth-champions">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/auth/champions</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum · roles: Admin, superadmin, moderator</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">List all community champions for champion-assignment dropdowns. Returns a compact array of users whose role is <code>comunity-champion</code>, sorted by name. Other roles receive <code>403 Forbidden</code>.</p>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="vue">Vue Axios</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                </div>
+                <button class="copy-btn" data-target="code-auth-champions-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-auth-champions-postman"><code>// GET http://tukio.test/api/auth/champions
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X GET http://tukio.test/api/auth/champions \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"</code></pre>
+              <pre class="tab-content" data-tab="vue" style="display:none;"><code>const response = await api.get('/auth/champions');
+
+console.log(response.data.champions);</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "champions": [
+    { "id": 5, "name": "Community Champion", "role": "comunity-champion" },
+    { "id": 172, "name": "Community Champion 18", "role": "comunity-champion" }
+  ]
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="girls-assign-champion">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method patch">PATCH</span>
+              <span class="endpoint-path">/api/girls/{id}/champion</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum · roles: Admin, superadmin</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Assign or reassign a girl to a Community Champion, or unassign her with <code>"champion_id": null</code>. This dedicated endpoint is the only way to change <code>champion_id</code>; normal girl updates cannot change the assignment. <code>assigned_by</code> (also returned as the nested <code>assigner</code> object) and <code>assigned_at</code> are recorded automatically.</p>
+
+            <div class="sub-heading">Request Body (JSON)</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="param-name">champion_id</td><td class="param-type">integer or null</td><td class="required-badge">Required</td><td>ID of a user whose role is <code>comunity-champion</code>. Use <code>null</code> to unassign.</td></tr>
+                  <tr><td class="param-name">is_active</td><td class="param-type">boolean</td><td class="optional-badge">Optional</td><td>Defaults to <code>true</code> when assigning. Ignored and forced to <code>false</code> when unassigning.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="vue">Vue Axios</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                  <button class="tab-btn" data-tab="error">Error (422)</button>
+                </div>
+                <button class="copy-btn" data-target="code-girls-assign-champion-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-girls-assign-champion-postman"><code>// PATCH http://tukio.test/api/girls/1/champion
+// Headers:
+//   Accept: application/json
+//   Content-Type: application/json
+//   Authorization: Bearer {{token}}
+//
+// Demo Body (raw JSON):
+{
+  "champion_id": 5,
+  "is_active": true
+}</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X PATCH http://tukio.test/api/girls/1/champion \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+  -d '{ "champion_id": 5, "is_active": true }'</code></pre>
+              <pre class="tab-content" data-tab="vue" style="display:none;"><code>const response = await api.patch('/girls/1/champion', {
+  champion_id: 5,
+  is_active: true,
+});</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "message": "Champion assigned successfully.",
+  "data": {
+    "id": 1,
+    "unique_code": "GRL-1001",
+    "first_name": "Amina",
+    "last_name": "Wanjiru",
+    "created_by": 2,
+    "champion_id": 5,
+    "is_active": true,
+    "assigned_by": 2,
+    "assigned_at": "2026-11-19T16:00:00.000000Z",
+    "creator": { "id": 2, "name": "System Admin", "role": "Admin" },
+    "champion": { "id": 5, "name": "Community Champion 1", "role": "comunity-champion" },
+    "assigner": { "id": 2, "name": "System Admin", "role": "Admin" }
+  }
+}</code></pre>
+              <pre class="tab-content" data-tab="error" style="display:none;"><code>{
+  "message": "The selected champion id is invalid. (and 1 more error)",
+  "errors": {
+    "champion_id": ["The selected champion id is invalid."]
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="girls-update">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method put">PUT</span>
+              <span class="endpoint-path">/api/girls/{id}</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum · roles: moderator, Admin, superadmin, comunity-champion</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Update a girl. <code>PUT</code> and <code>PATCH</code> are accepted; all fields are optional. Champion assignment cannot be changed here; use <code>PATCH /api/girls/{id}/champion</code>. Community champions may only update girls actively assigned to them.</p>
+
+            <div class="sub-heading">Request Body (JSON)</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="param-name">unique_code</td><td class="param-type">string</td><td class="optional-badge">Optional</td><td>New unique code (must remain unique).</td></tr>
+                  <tr><td class="param-name">first_name</td><td class="param-type">string</td><td class="optional-badge">Optional</td><td>First name.</td></tr>
+                  <tr><td class="param-name">last_name</td><td class="param-type">string</td><td class="optional-badge">Optional</td><td>Last name.</td></tr>
+                  <tr><td class="param-name">location_id</td><td class="param-type">integer</td><td class="optional-badge">Optional</td><td>Location ID or <code>null</code>.</td></tr>
+                  <tr><td class="param-name">school_id</td><td class="param-type">integer</td><td class="optional-badge">Optional</td><td>School ID or <code>null</code>.</td></tr>
+                  <tr><td class="param-name">parent_name</td><td class="param-type">string</td><td class="optional-badge">Optional</td><td>Parent/guardian name.</td></tr>
+                  <tr><td class="param-name">parent_phonenumber</td><td class="param-type">string</td><td class="optional-badge">Optional</td><td>Parent/guardian phone number.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                  <button class="tab-btn" data-tab="forbidden">Forbidden (403)</button>
+                </div>
+                <button class="copy-btn" data-target="code-girls-update-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-girls-update-postman"><code>// PATCH http://tukio.test/api/girls/1
+// Headers:
+//   Accept: application/json
+//   Content-Type: application/json
+//   Authorization: Bearer {{token}}
+//
+// Demo Body (raw JSON):
+{
+  "parent_phonenumber": "0799999999",
+  "school_id": 34
+}</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X PATCH http://tukio.test/api/girls/1 \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+  -d '{ "parent_phonenumber": "0799999999", "school_id": 34 }'</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "message": "Girl updated successfully.",
+  "data": {
+    "id": 1,
+    "unique_code": "GRL-1001",
+    "first_name": "Amina",
+    "last_name": "Wanjiru",
+    "location_id": 15,
+    "school_id": 34,
+    "parent_name": "Mary Wanjiru",
+    "parent_phonenumber": "0799999999",
+    "created_by": 5,
+    "champion_id": 5,
+    "is_active": true,
+    "assigned_by": 2,
+    "assigned_at": "2026-11-19T16:00:00.000000Z",
+    "location": null,
+    "school": null,
+    "creator": { "id": 5, "name": "Community Champion", "role": "comunity-champion" },
+    "champion": { "id": 5, "name": "Community Champion", "role": "comunity-champion" },
+    "assigner": { "id": 2, "name": "System Admin", "role": "Admin" },
+    "created_at": "2026-11-19T14:10:00.000000Z",
+    "updated_at": "2026-11-19T14:20:00.000000Z"
+  }
+}</code></pre>
+              <pre class="tab-content" data-tab="forbidden" style="display:none;"><code>{
+  "message": "Forbidden. You do not have permission to access this resource.",
+  "required_roles": ["moderator", "Admin", "superadmin", "comunity-champion", "omdc", "subcountydcs"],
+  "current_role": "comunity-champion"
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="girls-destroy">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method delete">DELETE</span>
+              <span class="endpoint-path">/api/girls/{id}</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum · roles: moderator, Admin, superadmin, comunity-champion</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Delete a girl. Community champions may only delete girls actively assigned to them; moderators/admins/superadmins can delete any.</p>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                  <button class="tab-btn" data-tab="forbidden">Forbidden (403)</button>
+                </div>
+                <button class="copy-btn" data-target="code-girls-destroy-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-girls-destroy-postman"><code>// DELETE http://tukio.test/api/girls/1
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X DELETE http://tukio.test/api/girls/1 \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "message": "Girl deleted successfully."
+}</code></pre>
+              <pre class="tab-content" data-tab="forbidden" style="display:none;"><code>{
+  "message": "Forbidden. You do not have permission to access this resource.",
+  "required_roles": ["moderator", "Admin", "superadmin", "comunity-champion", "omdc", "subcountydcs"],
+  "current_role": "omdc"
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Dashboard Statistics -->
+      <section class="doc-section" id="dashboard-statistics">
+        <h2 class="section-title">Dashboard Statistics</h2>
+        <p class="section-desc">
+          Aggregate programme counts for monitoring and reporting: beneficiary totals and assignment status, community champion workload, school and location distribution, and consent coverage. Counts are computed with database aggregates, and the same data powers the JSON and PDF views. Sensitive beneficiary details are never included—only counts and top-ten breakdowns.
+        </p>
+        <div class="callout callout-info">
+          <div>
+            <strong>Reporting roles only.</strong> These endpoints require <code>auth:sanctum</code> and one of <code>Admin</code>, <code>superadmin</code>, <code>m&amp;e officer</code>, <code>omdc</code>, or <code>subcountydcs</code>. Community champions, moderators and ordinary users receive <code>403</code>.
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="dashboard-statistics-json">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/dashboard/statistics</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum · reporting roles</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Returns all four dashboard sections in one JSON response.</p>
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="vue">Vue Axios</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                </div>
+                <button class="copy-btn" data-target="code-dashboard-statistics-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-dashboard-statistics-postman"><code>// GET http://tukio.test/api/dashboard/statistics
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X GET http://tukio.test/api/dashboard/statistics \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"</code></pre>
+              <pre class="tab-content" data-tab="vue" style="display:none;"><code>const { data } = await api.get('/dashboard/statistics');
+const overview = data.data.overview;</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "data": {
+    "generated_at": "2026-11-21T16:00:00+00:00",
+    "overview": {
+      "girls": {
+        "total": 100,
+        "active": 100,
+        "inactive": 0,
+        "assigned": 100,
+        "active_assigned": 100,
+        "unassigned": 0,
+        "recent_registrations": 100
+      },
+      "champions": { "total": 20, "recent_assignments": 100 },
+      "schools": { "total": 34, "partner": 18 },
+      "locations": { "total": 120 },
+      "consent": {
+        "total": 100,
+        "signed": 74,
+        "unsigned": 26,
+        "girls_with_consent": 100,
+        "girls_without_consent": 0,
+        "coverage_percentage": 100,
+        "recent_uploads": 100
+      }
+    },
+    "beneficiaries": {
+      "by_location": [{ "id": 1, "name": "Nyahururu", "sub_county": "Central", "girls_count": 12 }],
+      "by_school": [{ "id": 4, "name": "Example Primary", "is_partner": true, "girls_count": 8 }]
+    },
+    "champions": {
+      "workload": [{ "id": 9, "name": "Jane Champion", "assigned_girls_count": 5, "active_assigned_girls_count": 5 }],
+      "unassigned_girls": 0
+    },
+    "consent": {
+      "by_status": [
+        { "status": "signed", "label": "Signed", "count": 74, "percentage": 74 },
+        { "status": "unsigned", "label": "Unsigned", "count": 26, "percentage": 26 }
+      ],
+      "girls_without_consent": 0,
+      "coverage_percentage": 100
+    }
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="dashboard-statistics-pdf">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/dashboard/statistics/pdf</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum · reporting roles</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Download the same statistics as a styled PDF. Omit <code>type</code> to receive the programme overview. Use <code>type=all</code> for a combined report containing every section.</p>
+            <div class="sub-heading">Query Parameters</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="param-name">type</td><td class="param-type">string</td><td>No</td><td><code>all</code>, <code>overview</code> (default), <code>beneficiaries</code>, <code>champions</code>, or <code>consent</code>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="vue">Vue Axios</button>
+                </div>
+                <button class="copy-btn" data-target="code-dashboard-pdf-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-dashboard-pdf-postman"><code>// GET http://tukio.test/api/dashboard/statistics/pdf?type=consent
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}
+//
+// The response is a PDF attachment named tukio-dashboard-consent-YYYY-MM-DD-HHMMSS.pdf</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X GET "http://tukio.test/api/dashboard/statistics/pdf?type=beneficiaries" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+  -o tukio-beneficiaries.pdf</code></pre>
+              <pre class="tab-content" data-tab="vue" style="display:none;"><code>const response = await api.get('/dashboard/statistics/pdf', {
+  params: { type: 'beneficiaries' },
+  responseType: 'blob',
+});
+
+const blobUrl = window.URL.createObjectURL(new Blob([response.data], {
+  type: 'application/pdf',
+}));
+const link = document.createElement('a');
+link.href = blobUrl;
+link.setAttribute('download', 'tukio-beneficiaries.pdf');
+document.body.appendChild(link);
+link.click();
+link.remove();
+window.URL.revokeObjectURL(blobUrl);</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Consent Forms -->
+      <section class="doc-section" id="consent-forms">
+        <h2 class="section-title">Consent Forms</h2>
+        <p class="section-desc">
+          Consent documents are a separate module linked to a beneficiary through <code>girl_id</code>. <code>ConsentFormSeeder</code> gives every demo girl at least one form. Each record stores <code>uploaded_by</code>, <code>original_name</code>, <code>mime_type</code>, <code>size</code>, and a <code>status</code> of <code>signed</code> or <code>unsigned</code>.
+        </p>
+        <div class="callout callout-info">
+          <div>
+            <strong>Admin / superadmin only.</strong> These endpoints are restricted by <code>role:Admin,superadmin</code> and rechecked in the controller. Files live on the private <code>storage/app/private</code> disk and are never exposed through <code>/storage</code>. Responses include a signed download URL that expires after 10 minutes; the download route validates the signature and the role again.
+          </div>
+        </div>
+        <p class="section-desc">
+          Accepted uploads: <code>pdf</code>, <code>doc</code>, <code>docx</code>, <code>xls</code>, <code>xlsx</code>, maximum <code>10 MB</code>. Replacing a file deletes the previous private file; deleting a record deletes its file. Deleting the last form for a girl is allowed.
+        </p>
+      </section>
+
+      <section class="doc-section" id="consent-forms-list">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/consent-forms</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum · roles: Admin, superadmin</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Paginated list, newest first. Supports <code>girl_id</code>, <code>status</code>, <code>search</code> (file name) and <code>per_page</code> (1-100).</p>
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="vue">Vue Axios</button>
+                </div>
+                <button class="copy-btn" data-target="code-consent-forms-list-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-consent-forms-list-postman"><code>// GET http://tukio.test/api/consent-forms?girl_id=1&amp;status=signed&amp;per_page=25
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X GET "http://tukio.test/api/consent-forms?girl_id=1&amp;status=signed" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"</code></pre>
+              <pre class="tab-content" data-tab="vue" style="display:none;"><code>const { data } = await api.get('/consent-forms', {
+  params: { girl_id: 1, status: 'signed', per_page: 25 },
+});</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="consent-forms-show">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/consent-forms/{id}</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum · roles: Admin, superadmin</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Returns one consent form with compact <code>girl</code> and <code>uploader</code> objects plus a fresh signed <code>download_url</code>. The private <code>storage_path</code> is never serialized.</p>
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                </div>
+                <button class="copy-btn" data-target="code-consent-forms-show-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-consent-forms-show-postman"><code>// GET http://tukio.test/api/consent-forms/1
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "data": {
+    "id": 1,
+    "girl_id": 1,
+    "girl": { "id": 1, "unique_code": "GRL-1001", "first_name": "Amina", "last_name": "Wanjiru" },
+    "uploaded_by": 2,
+    "uploader": { "id": 2, "name": "System Admin", "role": "Admin" },
+    "original_name": "consent.pdf",
+    "mime_type": "application/pdf",
+    "size": 18432,
+    "status": "signed",
+    "status_label": "Signed",
+    "download_url": "http://tukio.test/api/consent-forms/1/download?expires=...&amp;signature=...",
+    "created_at": "2026-11-21T14:00:00.000000Z",
+    "updated_at": "2026-11-21T14:00:00.000000Z"
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="consent-forms-store">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method post">POST</span>
+              <span class="endpoint-path">/api/consent-forms</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum · roles: Admin, superadmin</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Upload a document using <code>multipart/form-data</code>. <code>uploaded_by</code> and the stored path are assigned server-side and cannot be supplied by the client.</p>
+            <div class="sub-heading">Request Body (form-data)</div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="param-name">girl_id</td><td class="param-type">integer</td><td class="required-badge">Required</td><td>Existing beneficiary ID.</td></tr>
+                  <tr><td class="param-name">file</td><td class="param-type">file</td><td class="required-badge">Required</td><td>PDF, DOC, DOCX, XLS or XLSX, up to 10 MB.</td></tr>
+                  <tr><td class="param-name">status</td><td class="param-type">string</td><td class="required-badge">Required</td><td><code>signed</code> or <code>unsigned</code>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="vue">Vue Axios</button>
+                  <button class="tab-btn" data-tab="response">Response (201)</button>
+                </div>
+                <button class="copy-btn" data-target="code-consent-forms-store-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-consent-forms-store-postman"><code>// POST http://tukio.test/api/consent-forms
+// Headers: Accept: application/json, Authorization: Bearer {{token}}
+// Body: form-data
+//   girl_id: 1
+//   status: signed
+//   file: select a PDF / DOC / DOCX / XLS / XLSX file</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X POST http://tukio.test/api/consent-forms \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+  -F "girl_id=1" \
+  -F "status=signed" \
+  -F "file=@consent.pdf"</code></pre>
+              <pre class="tab-content" data-tab="vue" style="display:none;"><code>const form = new FormData();
+form.append('girl_id', girlId);
+form.append('status', 'signed');
+form.append('file', selectedFile);
+
+const { data } = await api.post('/consent-forms', form, {
+  headers: { 'Content-Type': 'multipart/form-data' },
+});</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "message": "Consent form uploaded successfully.",
+  "data": {
+    "id": 1,
+    "girl_id": 1,
+    "original_name": "consent.pdf",
+    "status": "signed",
+    "download_url": "http://tukio.test/api/consent-forms/1/download?expires=...&amp;signature=..."
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="consent-forms-update">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method put">PUT / PATCH</span>
+              <span class="endpoint-path">/api/consent-forms/{id}</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum · roles: Admin, superadmin</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Partially update <code>girl_id</code> and/or <code>status</code>. Supplying a new <code>file</code> replaces the stored document, records the current Admin as uploader, and deletes the old private file.</p>
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="vue">Vue Axios</button>
+                </div>
+                <button class="copy-btn" data-target="code-consent-forms-update-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-consent-forms-update-postman"><code>// PATCH http://tukio.test/api/consent-forms/1
+// Headers: Accept: application/json, Authorization: Bearer {{token}}
+// Body: form-data (only the fields being changed)
+//   status: signed
+//   file: select a replacement file (optional)</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X PATCH http://tukio.test/api/consent-forms/1 \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+  -F "status=signed"</code></pre>
+              <pre class="tab-content" data-tab="vue" style="display:none;"><code>const form = new FormData();
+form.append('status', 'signed');
+if (selectedFile) {
+  form.append('file', selectedFile);
+}
+
+const { data } = await api.patch(`/consent-forms/${id}`, form, {
+  headers: { 'Content-Type': 'multipart/form-data' },
+});</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="consent-forms-destroy">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method delete">DELETE</span>
+              <span class="endpoint-path">/api/consent-forms/{id}</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum · roles: Admin, superadmin</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Delete the consent form record and its private file. There is no restriction on deleting a girl's last form.</p>
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="curl">cURL</button>
+                  <button class="tab-btn" data-tab="response">Response (200)</button>
+                </div>
+                <button class="copy-btn" data-target="code-consent-forms-destroy-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-consent-forms-destroy-postman"><code>// DELETE http://tukio.test/api/consent-forms/1
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}</code></pre>
+              <pre class="tab-content" data-tab="curl" style="display:none;"><code>curl -X DELETE http://tukio.test/api/consent-forms/1 \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"</code></pre>
+              <pre class="tab-content" data-tab="response" style="display:none;"><code>{
+  "message": "Consent form deleted successfully."
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="consent-forms-download">
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <div class="endpoint-info">
+              <span class="endpoint-method get">GET</span>
+              <span class="endpoint-path">/api/consent-forms/{id}/download</span>
+            </div>
+            <div class="endpoint-meta">
+              <span class="auth-badge">auth:sanctum · signed · roles: Admin, superadmin</span>
+            </div>
+          </div>
+          <div class="endpoint-body">
+            <p class="endpoint-desc">Do not call this URL manually with a guessed ID. Use the <code>download_url</code> returned by list/show/store/update. It contains an <code>expires</code> timestamp and <code>signature</code>, is valid for 10 minutes, and still requires an Admin/superadmin Bearer token or session. An unsigned or expired URL returns <code>403</code>; a request without valid authentication returns <code>401</code>. Opening the URL with <code>window.open()</code> does not send the Authorization header—use an Axios blob request instead.</p>
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="tabs">
+                  <button class="tab-btn active" data-tab="postman">Postman</button>
+                  <button class="tab-btn" data-tab="vue">Vue Axios</button>
+                </div>
+                <button class="copy-btn" data-target="code-consent-forms-download-postman">Copy</button>
+              </div>
+              <pre class="tab-content" data-tab="postman" id="code-consent-forms-download-postman"><code>// GET {{signedDownloadUrl}}
+// Copy data.download_url from a consent form response into the variable first.
+// Headers:
+//   Accept: application/json
+//   Authorization: Bearer {{token}}</code></pre>
+              <pre class="tab-content" data-tab="vue" style="display:none;"><code>// Keep the Bearer interceptor on the request, then save the blob locally.
+const response = await api.get(consentForm.download_url, {
+  responseType: 'blob',
+});
+
+const blobUrl = window.URL.createObjectURL(new Blob([response.data]));
+const link = document.createElement('a');
+link.href = blobUrl;
+link.setAttribute('download', consentForm.original_name);
+document.body.appendChild(link);
+link.click();
+link.remove();
+window.URL.revokeObjectURL(blobUrl);</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="docs.js"></script>
+</body>
+</html>
